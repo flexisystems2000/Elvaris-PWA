@@ -130,6 +130,10 @@ th{background:rgba(60,133,197,.09);color:#8ca9c7}td{color:#c8d9eb;border-top-col
 @media(max-width:700px){.active-summary-grid{grid-template-columns:1fr}.active-summary-card strong{font-size:22px}.active-investment-panel .table-tools{align-items:stretch;flex-direction:column}}
 
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#080705">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
 <div id="egAdminGate">
@@ -547,5 +551,15 @@ window.addEventListener("elvaris:activity",e=>{let d=e.detail||{};notices.unshif
 })();
 </script>
 
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(error => {
+      console.error("ELVARIS PWA service worker registration failed:", error);
+    });
+  });
+}
+</script>
 </body>
 </html>
