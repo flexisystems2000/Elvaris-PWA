@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | ELVARIS GLOBAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#050505;--bg2:#0b0b0b;--sidebar:#080808;--card:rgba(20,18,12,.94);
+ --card2:#17130a;--border:rgba(212,175,55,.16);--text:#f8f5ea;--muted:#9f9887;
+ --gold:#d4af37;--gold2:#f2cf61;--green:#27c997;--yellow:#f2c94c;
+ --red:#ff6676;--blue:#6da8ff;--purple:#a78bfa;
+ --shadow:0 20px 55px rgba(0,0,0,.45)
+}
+html{scroll-behavior:smooth}
+body{
+ font-family:"Inter",sans-serif;background:
+ radial-gradient(circle at 15% 0%,rgba(212,175,55,.10),transparent 28%),
+ radial-gradient(circle at 90% 15%,rgba(212,175,55,.06),transparent 30%),
+ linear-gradient(135deg,#020202,#0a0906 55%,#030303);color:var(--text);min-height:100vh
+}
+button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:255px;background:rgba(5,5,5,.97);border-right:1px solid var(--border);z-index:1000;display:flex;flex-direction:column}
+.brand{height:78px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid var(--border)}
+.brand-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f0cf61,#9c7620);display:grid;place-items:center;margin-right:11px;box-shadow:0 10px 30px rgba(212,175,55,.2)}
+.brand-icon i{color:#080705;font-size:19px}
+.brand-text strong{display:block;font-size:15px;letter-spacing:.5px}
+.brand-text span{color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.menu{padding:18px 12px;overflow-y:auto}
+.menu-title{color:#6f6755;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;padding:12px}
+.menu-item{width:100%;border:0;background:transparent;color:#aaa292;padding:12px 13px;margin-bottom:4px;border-radius:10px;display:flex;align-items:center;gap:13px;text-align:left;font-size:13px;transition:.2s}
+.menu-item i{width:19px;text-align:center}
+.menu-item:hover,.menu-item.active{color:#fff;background:rgba(212,175,55,.10)}
+.menu-item.active{border-left:3px solid var(--gold);padding-left:10px}
+.menu-item .badge{margin-left:auto;min-width:21px;height:21px;border-radius:50%;background:var(--gold);color:#0a0803;font-size:10px;font-weight:800;display:grid;place-items:center}
+.sidebar-bottom{margin-top:auto;padding:15px;border-top:1px solid var(--border)}
+.admin-mini{display:flex;align-items:center;gap:10px;padding:10px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0cf61,#8b681d);color:#080705;font-weight:800;font-size:13px}
+.admin-mini strong{display:block;font-size:12px}.admin-mini span{color:var(--muted);font-size:10px}
+.main{margin-left:255px;min-height:100vh}
+.topbar{height:78px;padding:0 30px;border-bottom:1px solid var(--border);background:rgba(5,5,5,.78);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:900}
+.page-title h1{font-size:20px;margin-bottom:4px}.page-title p{color:var(--muted);font-size:11px}
+.top-actions{display:flex;align-items:center;gap:12px}.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);color:#b8ad96;background:rgba(255,255,255,.025);position:relative}
+.icon-btn:hover{color:#fff;border-color:rgba(212,175,55,.45)}.notification-dot{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.mobile-menu{display:none}
+.content{padding:30px}.section{display:none}.section.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.welcome{margin-bottom:25px}.welcome h2{font-size:24px;margin-bottom:6px}.welcome p{color:var(--muted);font-size:13px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat-card{background:linear-gradient(145deg,rgba(29,25,14,.96),rgba(12,12,10,.96));border:1px solid var(--border);border-radius:15px;padding:19px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat-card::after{content:"";position:absolute;width:90px;height:90px;right:-35px;bottom:-40px;border-radius:50%;background:rgba(212,175,55,.08)}
+.stat-top{display:flex;justify-content:space-between;align-items:center}.stat-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;background:rgba(212,175,55,.11);color:var(--gold2)}
+.stat-label{color:var(--muted);font-size:11px;margin-bottom:8px}.stat-value{font-size:22px;font-weight:800;letter-spacing:-.5px}.stat-change{margin-top:10px;font-size:10px}.up{color:var(--green)}.down{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow)}
+.card-header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.card-header h3{font-size:14px}.card-header span{color:var(--muted);font-size:11px}
+.dashboard-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:20px}
+.chart-box{padding:20px;height:290px}.fake-chart{height:205px;display:flex;align-items:end;gap:9px;padding:20px 5px 0}
+.bar{flex:1;background:linear-gradient(to top,#6e5314,#f1d05d);border-radius:5px 5px 0 0;opacity:.9;min-height:20px;transition:.25s}
+.bar:hover{filter:brightness(1.25);transform:translateY(-2px)}.chart-labels{display:flex;justify-content:space-between;color:#756e60;font-size:9px;margin-top:8px}
+.activity{padding:10px 20px}.activity-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)}.activity-item:last-child{border-bottom:0}
+.activity-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:12px}.activity-info{flex:1}.activity-info strong{display:block;font-size:11px}.activity-info span{display:block;color:var(--muted);font-size:9px;margin-top:3px}.activity-amount{font-size:11px;font-weight:700}
+.table-card{overflow:hidden}.table-tools{padding:15px 20px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--border)}
+.search-box{flex:1;position:relative}.search-box i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#756d5d;font-size:12px}
+.search-box input{width:100%;background:#0b0a07;border:1px solid var(--border);border-radius:9px;padding:10px 12px 10px 35px;color:#fff;outline:none;font-size:11px}
+.filter-select{background:#0b0a07;border:1px solid var(--border);color:#c2b9a6;padding:10px;border-radius:9px;outline:none;font-size:11px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:750px}th{padding:13px 20px;color:#766e60;font-size:9px;text-align:left;text-transform:uppercase;letter-spacing:.7px;background:rgba(255,255,255,.015)}
+td{padding:14px 20px;border-top:1px solid rgba(255,255,255,.045);font-size:11px;color:#cec8bb}tr:hover td{background:rgba(212,175,55,.025)}
+.user-cell{display:flex;align-items:center;gap:9px}.user-avatar{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:10px;font-weight:800;background:linear-gradient(135deg,#5d4817,#b99738);color:#fff}
+.user-name strong{display:block;color:#fff;font-size:10px}.user-name span{color:#746d5f;font-size:9px}
+.status{display:inline-flex;padding:5px 8px;border-radius:20px;font-size:8px;font-weight:800}.status.approved,.status.active{background:rgba(39,201,151,.1);color:#42dcb1}.status.pending{background:rgba(242,201,76,.1);color:#f4cf58}.status.rejected,.status.inactive{background:rgba(255,102,118,.1);color:#ff7180}.status.completed{background:rgba(109,168,255,.1);color:#76afff}
+.actions{display:flex;gap:5px}.small-btn{border:1px solid var(--border);background:rgba(255,255,255,.025);color:#aaa08d;border-radius:7px;width:29px;height:29px;font-size:10px}.small-btn:hover{color:#fff;border-color:rgba(212,175,55,.5)}.approve{color:#40d9ae}.reject{color:#ff6878}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-size:10px;font-weight:700;color:#fff}.btn-primary{background:linear-gradient(135deg,#e2c451,#a47d20);color:#090704}.btn-primary:hover{filter:brightness(1.1)}.btn-danger{background:rgba(255,92,108,.12);color:#ff6d7c}.btn-secondary{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#d0c7b6}
+.referral-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.referral-tree{padding:25px}.tree-user{display:flex;align-items:center;gap:10px;margin:13px 0}.tree-line{border-left:1px solid #59491f;margin-left:15px;padding-left:25px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.plan-card{padding:20px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(145deg,#1c170c,#0b0b09)}.plan-card h3{font-size:14px}.plan-roi{font-size:27px;font-weight:800;color:var(--gold2);margin:15px 0}.plan-row{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:5000;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-box{width:100%;max-width:480px;background:#11100c;border:1px solid var(--border);border-radius:16px;box-shadow:0 30px 100px rgba(0,0,0,.7);overflow:hidden}
+.modal-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}.modal-header h3{font-size:14px}.close-modal{background:transparent;border:0;color:#918875;font-size:18px}.modal-body{padding:20px}.form-group{margin-bottom:14px}.form-group label{display:block;font-size:10px;color:#a89e8a;margin-bottom:6px}.form-group input,.form-group textarea,.form-group select{width:100%;background:#080806;border:1px solid var(--border);border-radius:8px;padding:11px;color:#fff;outline:none;font-size:11px}.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:15px 20px;border-top:1px solid var(--border)}
+.toast{position:fixed;right:25px;bottom:25px;padding:13px 18px;border-radius:10px;background:#181407;border:1px solid rgba(212,175,55,.35);color:#fff;font-size:11px;z-index:9000;transform:translateY(100px);opacity:0;transition:.3s;box-shadow:0 15px 40px rgba(0,0,0,.4)}.toast.show{transform:translateY(0);opacity:1}
+.empty-state{text-align:center;padding:45px 20px;color:var(--muted)}.empty-state i{font-size:28px;color:var(--gold);margin-bottom:12px}.empty-state h3{color:#eee;margin-bottom:6px;font-size:14px}
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.sidebar{transform:translateX(-100%);transition:.3s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:grid;place-items:center;margin-right:10px}.topbar{padding:0 15px}.content{padding:18px 14px}.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.stat-card{padding:14px}.stat-value{font-size:17px}.referral-grid,.plans{grid-template-columns:1fr}.page-title h1{font-size:16px}.page-title p{display:none}.table-tools{flex-wrap:wrap}.search-box{flex-basis:100%}}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr}.welcome h2{font-size:20px}}
+ 
+.wallet-card{position:relative;overflow:hidden;animation:fadeIn .45s ease both}.wallet-card:nth-child(2){animation-delay:.05s}.wallet-card:nth-child(3){animation-delay:.1s}.wallet-card:nth-child(4){animation-delay:.15s}
+.wallet-card img{object-fit:contain}.wallet-address-display{min-height:38px;padding:8px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.modal.show{display:grid}.modal-box{animation:fadeIn .2s ease}.plans{align-items:stretch}
+@media(max-width:800px){.plans{grid-template-columns:1fr}.wallet-card{min-width:0}}
+
+.modal{z-index:5000;background:rgba(3,12,25,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.modal.show{display:grid!important}.modal-box{max-height:90vh;overflow:auto}
+.progress-track{height:8px;border-radius:99px;background:rgba(145,190,235,.13);overflow:hidden;min-width:100px}.progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#238cff,#55d7ff);transition:width .4s ease}.progress-cell{min-width:130px}.progress-cell small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.notice-row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(145,190,235,.1)}.notice-row.unread{background:rgba(255,65,85,.045);margin:0 -8px;padding:13px 8px;border-radius:10px}.notice-dot{width:8px;height:8px;border-radius:50%;background:#ff5267;flex:none;margin-top:5px}.notice-copy{flex:1;min-width:0}.notice-copy strong{font-size:12px;display:block}.notice-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.notice-actions{display:flex;gap:6px}.notice-actions button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:8px;padding:7px;color:#b8d7f2;font-size:10px}.notice-actions .delete-notice{color:#ff9aa6}
+/* Security gate: keep every dashboard element hidden until Supabase confirms an admin session. */
+body:not(.eg-admin-authenticated) .sidebar,
+body:not(.eg-admin-authenticated) .main{display:none!important}
+body:not(.eg-admin-authenticated){overflow:hidden!important}
+body.eg-admin-authenticated #egAdminGate{display:none!important}
+#egAdminGate{position:fixed;inset:0;z-index:999999;background:#050505;display:grid;place-items:center;padding:20px}
+#egAdminGate form{width:min(420px,100%);background:#17130a;border:1px solid #d4af37;border-radius:18px;padding:28px;color:#fff;box-shadow:0 25px 90px #000}
+#egAdminGate input{width:100%;padding:13px;margin:8px 0;background:#080806;color:#fff;border:1px solid #665522;border-radius:9px;outline:none}
+#egAdminGate input:focus{border-color:#e2c451;box-shadow:0 0 0 3px #d4af3722}
+#egAdminGate h2{margin-bottom:8px;font-size:22px}#egAdminGate p{color:#aaa;margin-bottom:16px;font-size:12px;line-height:1.6}
+#egAdminGate .btn{margin-top:8px;padding:13px;font-size:12px}
+
+/* ELVARIS action confirmation modal */
+.eg-confirm-overlay{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);display:none;place-items:center;padding:18px}.eg-confirm-overlay.show{display:grid;animation:egFade .18s ease}.eg-confirm-card{width:min(100%,430px);background:linear-gradient(145deg,#19160d,#090909);border:1px solid rgba(212,175,55,.34);border-radius:20px;box-shadow:0 28px 100px #000c;overflow:hidden;animation:egPop .22s ease}.eg-confirm-head{padding:22px 22px 12px;display:flex;gap:13px;align-items:center}.eg-confirm-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(212,175,55,.13);color:#f2cf61;font-size:19px}.eg-confirm-head h3{font-size:16px}.eg-confirm-head p{font-size:11px;color:#aaa08d;margin-top:4px}.eg-confirm-body{padding:8px 22px 20px}.eg-confirm-body label{display:block;color:#bdb39f;font-size:11px;margin:12px 0 6px}.eg-confirm-body textarea,.eg-confirm-body input{width:100%;background:#080806;border:1px solid rgba(212,175,55,.2);border-radius:10px;color:#fff;padding:12px;outline:none}.eg-confirm-actions{display:flex;gap:9px;justify-content:flex-end;padding:0 22px 20px}.eg-confirm-actions button{min-width:100px}.eg-confirm-spinner{display:none;margin-right:7px}.eg-confirm-overlay.busy .eg-confirm-spinner{display:inline-block}.eg-confirm-overlay.busy .eg-confirm-actions button{opacity:.55;pointer-events:none}@keyframes egPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes egFade{from{opacity:0}to{opacity:1}}
+
+
+/* ELVARIS glass-blue and silver admin theme — matched to the customer dashboard */
+:root{--bg:#061326;--bg2:#091b34;--sidebar:rgba(6,19,38,.96);--card:rgba(15,39,70,.76);--card2:rgba(18,48,82,.68);--border:rgba(145,190,235,.18);--text:#eef6ff;--muted:#91a9c4;--gold:#238cff;--gold2:#c8d7e8;--green:#42d6a0;--yellow:#f3cc68;--red:#ff7b91;--blue:#55baff;--purple:#a9bde0;--shadow:0 18px 55px rgba(0,0,0,.25)}
+body{background:radial-gradient(ellipse at 75% -10%,rgba(20,111,207,.24),transparent 36%),radial-gradient(ellipse at 0%,rgba(22,83,150,.15),transparent 36%),linear-gradient(145deg,#040d1b,#07172c 55%,#061326);color:var(--text)}
+.sidebar{background:rgba(7,22,42,.97);border-right-color:var(--border);backdrop-filter:blur(22px)}
+.brand-icon,.avatar{background:linear-gradient(145deg,#d6e9fa,#477fb7 52%,#142d4c);color:#09203c;box-shadow:0 8px 26px rgba(35,140,255,.18)}.brand-icon i{color:#09203c}.brand-text span{color:#8ccfff}
+.menu-title{color:#6685a6}.menu-item{color:#a9bdd3}.menu-item:hover,.menu-item.active{background:linear-gradient(100deg,rgba(30,132,245,.22),rgba(56,178,255,.07));color:#eef7ff}.menu-item.active{border-left-color:#36a2ff}
+.topbar{background:rgba(8,24,45,.78);border-bottom-color:var(--border);backdrop-filter:blur(22px)}
+.stat-card,.card,.plan-card{background:linear-gradient(135deg,rgba(23,61,101,.78),rgba(10,29,52,.82));border-color:var(--border);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.stat-card::after{background:rgba(47,153,255,.1)}.stat-icon{background:rgba(45,139,230,.12);color:#79c7ff}.stat-value,.plan-roi{color:#d9eaff}
+.table-tools{border-bottom-color:var(--border)}.search-box input,.filter-select,.form-group input,.form-group select,.form-group textarea{background:rgba(5,19,36,.78);border-color:var(--border);color:#eaf5ff}
+th{background:rgba(60,133,197,.09);color:#8ca9c7}td{color:#c8d9eb;border-top-color:rgba(145,190,235,.09)}tr:hover td{background:rgba(35,140,255,.055)}
+.menu-item .badge,.tag{background:rgba(35,140,255,.12);border:1px solid rgba(75,165,255,.2);color:#8ccfff}
+.btn-primary{background:linear-gradient(105deg,#126bd0,#218fe9 55%,#36b8e7);color:#fff}.btn-secondary,.small-btn{border-color:var(--border);background:rgba(255,255,255,.045);color:#c8d9eb}.small-btn:hover,.btn-secondary:hover{border-color:rgba(85,177,255,.5)}
+.modal-box,.eg-confirm-card{background:linear-gradient(145deg,rgba(17,49,83,.98),rgba(6,22,42,.99));border-color:rgba(113,184,245,.3)}.eg-confirm-icon{background:rgba(49,142,230,.13);color:#8bcaff}.eg-confirm-body label{color:#b5cce4}.eg-confirm-body textarea,.eg-confirm-body input{background:#08182a;border-color:var(--border);color:#fff}
+.status.active,.status.started{background:rgba(35,140,255,.13);color:#8dccff;border:1px solid rgba(73,161,255,.22)}.status.completed,.status.finished{background:rgba(66,214,160,.12);color:#72e4b8;border:1px solid rgba(66,214,160,.2)}.status.pending{background:rgba(243,204,104,.13);color:#f4d47e;border:1px solid rgba(243,204,104,.22)}
+.active-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:-5px 0 17px}.active-summary-card{padding:17px 19px;border:1px solid rgba(145,190,235,.2);border-radius:16px;background:linear-gradient(135deg,rgba(23,61,101,.72),rgba(8,25,46,.82));backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(0,0,0,.16)}.active-summary-card span{display:block;color:#8ca9c7;font-size:9px;font-weight:800;letter-spacing:1.1px}.active-summary-card strong{display:block;color:#e4f2ff;font-size:25px;font-weight:800;margin:8px 0 4px}.active-summary-card small{color:#7894b2;font-size:10px}
+.active-investment-panel{border-color:rgba(111,180,239,.22);background:linear-gradient(145deg,rgba(14,37,65,.88),rgba(8,25,46,.9));box-shadow:0 18px 50px rgba(0,0,0,.22)}.active-investment-panel th{color:#a7c8e8}.active-investment-panel td{vertical-align:middle}.active-investor strong{display:block;color:#f0f7ff;font-size:11px}.active-investor small{display:block;color:#7894b2;font-size:9px;margin-top:4px;overflow-wrap:anywhere}.active-plan strong{display:block;color:#dceeff;font-size:11px}.active-plan small{display:block;color:#82a1c0;font-size:9px;margin-top:4px}.active-progress-track{height:8px;width:125px;max-width:100%;border-radius:20px;background:rgba(145,190,235,.12);overflow:hidden;border:1px solid rgba(145,190,235,.12)}.active-progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#238cff,#55d7ff,#c8d7e8);box-shadow:0 0 13px rgba(66,171,255,.35);transition:width .5s ease}.active-progress-label{display:block;color:#8db6da;font-size:9px;margin-top:5px}.active-countdown{font-variant-numeric:tabular-nums;color:#d9eaff;font-weight:700;white-space:nowrap}.active-investment-panel .empty-state h3{color:#dceeff}.active-investment-panel .empty-state p{color:#809bb8}
+@media(max-width:700px){.active-summary-grid{grid-template-columns:1fr}.active-summary-card strong{font-size:22px}.active-investment-panel .table-tools{align-items:stretch;flex-direction:column}}
+
+</style>
+</head>
+<body>
+<div id="egAdminGate">
+ <form id="egAdminLogin">
+  <h2>ELVARIS Admin Sign in</h2>
+  <p>Sign in with the administrator account assigned in Supabase. The dashboard stays hidden until access is verified.</p>
+  <input id="egAdminEmail" type="email" value="adminelvarisglobal@gmail.com" autocomplete="username" required>
+  <input id="egAdminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+  <div id="egAdminError" style="color:#ff7180;font-size:12px;min-height:20px"></div>
+  <button class="btn btn-primary" style="width:100%">Sign in</button>
+ </form>
+</div>
+
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-icon"><i class="fa-solid fa-chart-line"></i></div><div class="brand-text"><strong>ELVARIS GLOBAL</strong><span>ADMIN CENTER</span></div></div>
+<nav class="menu">
+<div class="menu-title">Main</div>
+<button class="menu-item active" data-section="dashboard"><i class="fa-solid fa-table-cells-large"></i>Dashboard</button>
+<button class="menu-item" data-section="users"><i class="fa-solid fa-users"></i>Users</button>
+<button class="menu-item" data-section="deposits"><i class="fa-solid fa-circle-arrow-down"></i>Deposits <span class="badge" id="depositBadge" hidden>0</span></button>
+<button class="menu-item" data-section="withdrawals"><i class="fa-solid fa-circle-arrow-up"></i>Withdrawals <span class="badge" id="withdrawalBadge" hidden>0</span></button>
+<div class="menu-title">Finance</div>
+<button class="menu-item" data-section="investments"><i class="fa-solid fa-chart-pie"></i>Investments</button>
+<button class="menu-item" data-section="active"><i class="fa-solid fa-spinner"></i>Active Investments</button>
+<button class="menu-item" data-section="transactions"><i class="fa-solid fa-receipt"></i>Transactions</button>
+<div class="menu-title">Platform</div>
+<button class="menu-item" data-section="referrals"><i class="fa-solid fa-share-nodes"></i>Referrals</button>
+<button class="menu-item" data-section="notifications"><i class="fa-solid fa-bell"></i>Notifications <span class="badge" id="notificationBadge" hidden>0</span></button>
+<button class="menu-item" data-section="settings"><i class="fa-solid fa-gear"></i>Settings</button>
+<button class="menu-item" data-section="wallets"><i class="fa-solid fa-wallet"></i>Edit Wallet Address</button>
+</nav>
+<div class="sidebar-bottom">
+<div class="admin-mini"><div class="avatar">AD</div><div><strong>Administrator</strong><span>Super Admin</span></div></div>
+<button class="menu-item" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center"><button class="icon-btn mobile-menu" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><div class="page-title"><h1 id="pageTitle">Dashboard</h1><p>Manage your ELVARIS GLOBAL investment platform</p></div></div>
+<div class="top-actions"><button class="icon-btn" id="topNotificationButton" onclick="toggleNotificationPanel()" aria-label="Open notifications"><i class="fa-regular fa-bell"></i><span class="notification-dot" id="topNotificationDot"></span></button><button class="icon-btn" onclick="refreshDashboard()"><i class="fa-solid fa-rotate"></i></button></div>
+</header>
+
+<div class="content">
+
+<section class="section active" id="dashboard">
+<div class="welcome"><h2>Welcome back, Admin 👋</h2><p>Here's what's happening across ELVARIS GLOBAL today.</p></div>
+<div class="stats-grid">
+ <div class="stat-card"><div class="stat-top"><div><div class="stat-label">Total Users</div><div class="stat-value" id="totalUsers">00</div></div><div class="stat-icon"><i class="fa-solid fa-users"></i></div></div><div class="stat-change">Registered customer accounts</div></div>
+ <div class="stat-card"><div class="stat-top"><div><div class="stat-label">Total Deposits (USD)</div><div class="stat-value" id="totalDeposits">$0.00</div></div><div class="stat-icon"><i class="fa-solid fa-wallet"></i></div></div><div class="stat-change">Approved deposit requests</div></div>
+ <div class="stat-card"><div class="stat-top"><div><div class="stat-label">Total Withdrawals (USD)</div><div class="stat-value" id="totalWithdrawals">$0.00</div></div><div class="stat-icon"><i class="fa-solid fa-money-bill-transfer"></i></div></div><div class="stat-change">Approved withdrawal requests</div></div>
+ <div class="stat-card"><div class="stat-top"><div><div class="stat-label">Total Invested (USD)</div><div class="stat-value" id="totalInvested">$0.00</div></div><div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div></div><div class="stat-change">Approved investment requests</div></div>
+ <div class="stat-card"><div class="stat-top"><div><div class="stat-label">Total Available Balance (USD)</div><div class="stat-value" id="totalAvailableBalance">$0.00</div></div><div class="stat-icon"><i class="fa-solid fa-wallet"></i></div></div><div class="stat-change">Combined customer balances</div></div>
+ </div>
+
+ <div class="dashboard-grid">
+ <div class="card"><div class="card-header"><div><h3>Live Market Overview</h3><span>TradingView market data · line chart</span></div><span class="status active">Live widget</span></div>
+ <div style="height:430px;padding:8px"><div class="tradingview-widget-container" style="height:100%;width:100%"><div id="tv_market_chart" style="height:100%;width:100%"></div><script src="https://s3.tradingview.com/tv.js"></script><script></script><script>
+
+async function loadWalletMarketPrices(){
+ const ids={BTC:"bitcoin",ETH:"ethereum",LTC:"litecoin",TRX:"tron"};
+ const nodes=[...document.querySelectorAll(".wallet-price")];
+ try{
+  const response=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,litecoin,tron&vs_currencies=usd");
+  if(!response.ok)throw new Error("Market data unavailable");
+  const data=await response.json();
+  nodes.forEach(node=>{const id=ids[node.dataset.symbol],price=id&&data[id]?.usd;node.textContent=Number.isFinite(price)?"$"+price.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"Price unavailable";});
+ }catch(e){nodes.forEach(node=>node.textContent="Price unavailable");}
+}
+loadWalletMarketPrices();
+
+// Wallet address and investment plan editor. This standalone file stores edits locally;
+// connect these actions to the production API for cross-device/account persistence.
+const walletModal=document.getElementById("walletEditModal");
+let walletEditingCard=null;
+function openWalletEdit(button){
+ walletEditingCard=button.closest(".wallet-card");
+ const coin=walletEditingCard.dataset.coin;
+ document.getElementById("walletEditTitle").textContent="Edit "+coin+" wallet address";
+ document.getElementById("walletNetwork").value=walletEditingCard.dataset.network;
+ document.getElementById("walletAddressInput").value=walletEditingCard.querySelector(".wallet-address-display").textContent.trim();
+ walletModal.classList.add("show");
+}
+function closeWalletEdit(){walletModal.classList.remove("show");walletEditingCard=null}
+async function pasteWalletAddress(){
+ const field=document.getElementById("walletAddressInput");
+ try{field.value=await navigator.clipboard.readText();showToast("Address pasted.");}
+ catch(e){field.focus();showToast("Clipboard access unavailable. Paste into the field manually.");}
+}
+function saveWalletAddress(){
+ if(!walletEditingCard)return;
+ const value=document.getElementById("walletAddressInput").value.trim();
+ if(!value){showToast("Enter a wallet address.");return}
+ const coin=walletEditingCard.dataset.coin;
+ const network=document.getElementById("walletNetwork").value;
+ walletEditingCard.dataset.network=network;
+ walletEditingCard.querySelector(".wallet-address-display").textContent=value;
+ try{localStorage.setItem("finrise_wallet_"+walletEditingCard.dataset.symbol,JSON.stringify({address:value,network}));}catch(e){}
+ closeWalletEdit();showToast(coin+" wallet address saved on this device.");
+}
+document.querySelectorAll(".wallet-card").forEach(card=>{
+ try{const saved=JSON.parse(localStorage.getItem("finrise_wallet_"+card.dataset.symbol)||"null");if(saved){card.dataset.network=saved.network;card.querySelector(".wallet-address-display").textContent=saved.address;}}
+ catch(e){}
+});
+let editingPlanCard=null;
+function editPlanCard(index){
+ editingPlanCard=index;
+ const card=document.querySelectorAll("#planCards .plan-card")[index];if(!card)return;
+ document.getElementById("editPlanName").value=card.querySelector("h3").textContent;
+ document.getElementById("editPlanRoi").value=card.querySelector(".plan-roi").textContent.replace("%","");
+ const rows=card.querySelectorAll(".plan-row");
+ document.getElementById("editPlanMin").value=rows[0].querySelector("strong").textContent.replace(/[$,]/g,"");
+ document.getElementById("editPlanMax").value=rows[1].querySelector("strong").textContent==="No limit"?"":rows[1].querySelector("strong").textContent.replace(/[$,]/g,"");
+ document.getElementById("editPlanDuration").value=rows[2].querySelector("strong").textContent;
+ document.getElementById("planEditModal").classList.add("show");
+}
+function closePlanEdit(){document.getElementById("planEditModal").classList.remove("show");editingPlanCard=null}
+function savePlanEdit(){
+ if(editingPlanCard===null)return;
+ const card=document.querySelectorAll("#planCards .plan-card")[editingPlanCard];
+ const name=document.getElementById("editPlanName").value.trim(),roi=Number(document.getElementById("editPlanRoi").value),min=Number(document.getElementById("editPlanMin").value),max=document.getElementById("editPlanMax").value.trim(),duration=document.getElementById("editPlanDuration").value.trim();
+ if(!name||!duration||!Number.isFinite(roi)||roi<0||!Number.isFinite(min)||min<0||(max!==""&&(!Number.isFinite(Number(max))||Number(max)<min))){showToast("Check the plan fields and try again.");return}
+ card.querySelector("h3").textContent=name;card.querySelector(".plan-roi").textContent=roi+"%";
+ const rows=card.querySelectorAll(".plan-row");rows[0].querySelector("strong").textContent="$"+min.toLocaleString("en-US");rows[1].querySelector("strong").textContent=max===""?"No limit":"$"+Number(max).toLocaleString("en-US");rows[2].querySelector("strong").textContent=duration;
+ try{const all=[...document.querySelectorAll("#planCards .plan-card")].map(c=>({name:c.querySelector("h3").textContent,roi:c.querySelector(".plan-roi").textContent,min:c.querySelectorAll(".plan-row")[0].querySelector("strong").textContent,max:c.querySelectorAll(".plan-row")[1].querySelector("strong").textContent,duration:c.querySelectorAll(".plan-row")[2].querySelector("strong").textContent}));localStorage.setItem("finrise_plan_cards",JSON.stringify(all));}catch(e){}
+ closePlanEdit();showToast("Plan saved on this device.");
+}
+try{const savedPlans=JSON.parse(localStorage.getItem("finrise_plan_cards")||"[]");savedPlans.forEach((p,i)=>{const c=document.querySelectorAll("#planCards .plan-card")[i];if(!c)return;c.querySelector("h3").textContent=p.name;c.querySelector(".plan-roi").textContent=p.roi;c.querySelectorAll(".plan-row")[0].querySelector("strong").textContent=p.min;c.querySelectorAll(".plan-row")[1].querySelector("strong").textContent=p.max;c.querySelectorAll(".plan-row")[2].querySelector("strong").textContent=p.duration;});}catch(e){}
+</script><script>new TradingView.widget({autosize:true,symbol:"BINANCE:BTCUSDT",interval:"60",timezone:"Etc/UTC",theme:"dark",style:"3",locale:"en",toolbar_bg:"#0b0b0b",enable_publishing:false,hide_top_toolbar:false,hide_legend:false,save_image:false,container_id:"tv_market_chart",backgroundColor:"#080808",gridColor:"rgba(212,175,55,0.08)",allow_symbol_change:true});</script></div></div></div>
+ </div>
+
+</section>
+
+<section class="section" id="users"><div class="welcome"><h2>Users</h2><p>View and manage all registered users.</p></div><div class="card table-card"><div class="table-tools"><div class="search-box"><i class="fa-solid fa-search"></i><input type="text" placeholder="Search by name, email or user ID..." oninput="searchTable(this,'usersTable')"></div><select class="filter-select" onchange="filterUsers(this.value)"><option>All Users</option><option>Active</option><option>Deactivated</option></select><button class="btn btn-primary" onclick="openCreditModal()">+ Add Funds</button></div>
+<div class="table-wrap"><table id="usersTable"><thead><tr><th>User</th><th>Email</th><th>Balance</th><th>Invested</th><th>Referrals</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td colspan="7"><div class="empty-state"><h3>No user records</h3><p>Connect your backend to load verified records.</p></div></td></tr></table></div></div></section>
+
+<section class="section" id="deposits"><div class="welcome"><h2>Deposits</h2><p>Review and process user deposit requests.</p></div><div class="card table-card"><div class="table-tools"><div class="search-box"><i class="fa-solid fa-search"></i><input type="text" placeholder="Search deposits..." oninput="searchSectionTable(this,'depositsTable')"></div><select class="filter-select" data-request-filter="deposit" disabled><option>New requests only</option></select></div><div class="table-wrap"><table id="depositsTable"><thead><tr><th>User</th><th>Amount</th><th>Asset / network</th><th>Transaction hash</th><th>Date / time</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td colspan="7"><div class="empty-state"><h3>No deposit requests</h3><p>Connect your backend to load verified records.</p></div></td></tr></table></div></div></section>
+
+<section class="section" id="withdrawals"><div class="welcome"><h2>Withdrawals</h2><p>Approve or reject withdrawal requests.</p></div><div class="card table-card"><div class="table-tools"><div class="search-box"><i class="fa-solid fa-search"></i><input type="text" placeholder="Search withdrawals..." oninput="searchSectionTable(this,'withdrawalsTable')"></div><select class="filter-select" data-request-filter="withdrawal" disabled><option>New requests only</option></select></div><div class="table-wrap"><table id="withdrawalsTable"><thead><tr><th>User</th><th>Amount</th><th>Network</th><th>Wallet address</th><th>Date / time</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td colspan="7"><div class="empty-state"><h3>No withdrawal requests</h3><p>Connect your backend to load verified records.</p></div></td></tr></table></div></div></section>
+
+<section class="section" id="investments"><div class="welcome"><h2>Investment Plans</h2><p>Manage the plan cards shown in the user dashboard.</p></div><div class="plans" id="planCards">
+<div class="plan-card" data-plan-key="basic"><span class="status active">Active</span><h3 style="margin-top:12px">Basic Plan</h3><div class="plan-roi">20%</div><div class="plan-row"><span>Minimum</span><strong>$50</strong></div><div class="plan-row"><span>Maximum</span><strong>$99</strong></div><div class="plan-row"><span>Duration</span><strong>24 Hours</strong></div><button class="btn btn-secondary" style="width:100%;margin-top:15px" onclick="window.egEditPlanByIndex(0)">Edit Plan</button></div>
+<div class="plan-card" data-plan-key="standard"><span class="status active">Active</span><h3 style="margin-top:12px">Standard Plan</h3><div class="plan-roi">50%</div><div class="plan-row"><span>Minimum</span><strong>$100</strong></div><div class="plan-row"><span>Maximum</span><strong>$499</strong></div><div class="plan-row"><span>Duration</span><strong>72 Hours</strong></div><button class="btn btn-secondary" style="width:100%;margin-top:15px" onclick="window.egEditPlanByIndex(1)">Edit Plan</button></div>
+<div class="plan-card" data-plan-key="advanced"><span class="status active">Active</span><h3 style="margin-top:12px">Advanced Plan</h3><div class="plan-roi">100%</div><div class="plan-row"><span>Minimum</span><strong>$500</strong></div><div class="plan-row"><span>Maximum</span><strong>$4,999</strong></div><div class="plan-row"><span>Duration</span><strong>96 Hours</strong></div><button class="btn btn-secondary" style="width:100%;margin-top:15px" onclick="window.egEditPlanByIndex(2)">Edit Plan</button></div>
+<div class="plan-card" data-plan-key="pro"><span class="status active">Active</span><h3 style="margin-top:12px">Pro Plan</h3><div class="plan-roi">150%</div><div class="plan-row"><span>Minimum</span><strong>$5,000</strong></div><div class="plan-row"><span>Maximum</span><strong>No limit</strong></div><div class="plan-row"><span>Duration</span><strong>120 Hours</strong></div><button class="btn btn-secondary" style="width:100%;margin-top:15px" onclick="window.egEditPlanByIndex(3)">Edit Plan</button></div>
+<div class="plan-card" data-plan-key="bot"><span class="status active">Active</span><h3 style="margin-top:12px">BOT Trading</h3><div class="plan-roi">30%</div><div class="plan-row"><span>Minimum</span><strong>$200</strong></div><div class="plan-row"><span>Maximum</span><strong>No limit</strong></div><div class="plan-row"><span>Duration</span><strong>24 Hours</strong></div><button class="btn btn-secondary" style="width:100%;margin-top:15px" onclick="window.egEditPlanByIndex(4)">Edit Plan</button></div>
+</div></section>
+
+<section class="section" id="active">
+<div class="welcome"><div><h2>Active Investments</h2><p>Live investment positions from customer accounts, with investor details, plan timing and progress.</p></div><span class="tag">LIVE SUPABASE RECORDS</span></div>
+<div class="active-summary-grid"><article class="active-summary-card"><span>ACTIVE POSITIONS</span><strong id="activeInvestmentCount">0</strong><small>Started and running investments</small></article><article class="active-summary-card"><span>CAPITAL DEPLOYED</span><strong id="activeInvestmentTotal">$0.00</strong><small>Total principal in active positions</small></article></div>
+<div class="card table-card active-investment-panel"><div class="table-tools"><div class="search-box"><i class="fa-solid fa-search"></i><input type="text" placeholder="Search investor, email or plan..." oninput="searchSectionTable(this,'activeTable')"></div><span class="tag">Finished positions remain visible for 24 hours</span></div><div class="table-wrap"><table id="activeTable"><thead><tr><th>Investor</th><th>Plan details</th><th>Amount</th><th>Started</th><th>Ends</th><th>Countdown</th><th>Progress</th><th>Status</th></tr></thead><tbody id="activeInvestmentRows"><tr><td colspan="8"><div class="empty-state"><h3>Loading investments</h3><p>Customer investment records will appear here.</p></div></td></tr></tbody></table></div></div>
+</section>
+
+<section class="section" id="transactions"><div class="welcome"><h2>Transaction Ledger</h2><p>Complete financial activity across the platform.</p></div><div class="card table-card"><div class="table-tools"><div class="search-box"><i class="fa-solid fa-search"></i><input type="text" placeholder="Search transaction ID or user..." oninput="searchSectionTable(this,'transactionsTable')"></div><select class="filter-select"><option>All Types</option><option>Deposit</option><option>Withdrawal</option><option>Investment</option><option>Referral Bonus</option><option>Admin Credit</option></select></div><div class="table-wrap"><table id="transactionsTable"><thead><tr><th>Transaction ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody><tr><td colspan="6"><div class="empty-state"><h3>No transactions</h3><p>Connect your backend to load verified records.</p></div></td></tr></table></div></div></section>
+
+<section class="section" id="referrals"><div class="welcome"><h2>Referral Center</h2><p>Verified referral relationships and rewards.</p></div><div class="referral-grid"><div class="card"><div class="card-header"><div><h3>Referral Tree</h3><span>Network structure</span></div></div><div class="referral-tree" id="adminReferralTree"><div class="empty-state"><h3>Loading referral tree…</h3></div></div></div><div class="card table-card"><div class="card-header"><div><h3>Referral Records</h3><span>Verified referral relationships only</span></div></div><div class="table-wrap"><table><thead><tr><th>Referrer</th><th>Referred User</th><th>Bonus (USD)</th></tr></thead><tbody id="adminReferralRows"><tr><td colspan="3"><div class="empty-state"><h3>Loading referral records…</h3></div></td></tr></tbody></table></div></div></div></section>
+
+<section class="section" id="notifications">
+<div class="welcome"><h2>Notifications</h2><p>Send a message to one user, an email address, or all users. Review account activity alerts below.</p></div>
+<div class="dashboard-grid">
+<div class="card"><div class="card-header"><div><h3>Compose notification</h3><span>Choose recipients and write your message</span></div></div><div style="padding:20px">
+<div class="form-group"><label>Send to</label><select id="notifyRecipient"><option value="all">All users</option><option value="user">Select a user</option><option value="email">Email address</option></select></div>
+<div class="form-group" id="notifyUserWrap" hidden><label>User</label><select id="notifyUser"><option value="">No verified users available</option></select></div>
+<div class="form-group" id="notifyEmailWrap" hidden><label>Email address</label><input id="notifyEmail" type="email" placeholder="user@example.com"></div>
+<div class="form-group"><label>Title</label><input id="notifyTitle" placeholder="Message heading"></div>
+<div class="form-group"><label>Content</label><textarea id="notifyContent" rows="5" placeholder="Write your message..."></textarea></div>
+<button class="btn btn-primary" onclick="sendAdminNotification()">Send notification</button>
+<p style="font-size:10px;color:var(--muted);margin-top:10px">Delivery requires connection to your user/email notification service.</p></div></div>
+<div class="card"><div class="card-header"><div><h3>Activity notifications</h3><span>Deposit, withdrawal, and investment requests</span></div><button class="btn btn-secondary" onclick="markAllNotificationsRead()">Mark all read</button></div><div id="adminNotificationList" class="activity"><div class="empty-state"><h3>No new requests</h3><p>New requests appear when connected user activity is received.</p></div></div></div>
+</div></section>
+
+<section class="section" id="settings"><div class="welcome"><h2>Admin Settings</h2><p>Configure your ELVARIS GLOBAL investment platform.</p></div><div class="card"><div class="card-header"><div><h3>Platform Settings</h3><span>General configuration</span></div></div><div style="padding:20px;max-width:700px"><div class="form-group"><label>Platform Name</label><input id="platformName" value="ELVARIS GLOBAL"></div><div class="form-group"><label>Currency</label><select id="currency"><option selected>USD — US Dollar</option></select></div><div class="form-group"><label>Minimum Deposit</label><input placeholder="Set minimum deposit (USD)"></div><div class="form-group"><label>Minimum Withdrawal</label><input placeholder="Set minimum withdrawal (USD)"></div><div class="form-group"><label>Referral Bonus</label><input placeholder="Set referral bonus"></div><button class="btn btn-primary" onclick="saveSettings()">Save Settings</button></div></div></section>
+
+<section class="section" id="wallets"><div class="welcome"><h2>Edit Wallet Address</h2><p>Manage the deposit wallet address displayed to users.</p></div><div class="plans" id="walletCards">
+<div class="plan-card wallet-card" data-coin="Bitcoin" data-symbol="BTC" data-network="Bitcoin"><div class="stat-top"><h3>Bitcoin</h3><img alt="Bitcoin logo" src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" style="width:34px;height:34px"></div><div class="plan-row"><span>Market price</span><strong class="wallet-price" data-symbol="BTC">Live in TradingView</strong></div><div class="plan-row"><span>Bitcoin network</span><strong>BTC</strong></div><div class="wallet-address-display" style="font-size:10px;overflow-wrap:anywhere;margin:12px 0;color:#a9a08d">bc1q5t6aq7s6gssrhnt3a402ufz3vxvz2ppx7wn5hd</div><button class="btn btn-secondary" onclick="openWalletEdit(this)" style="width:100%">Edit</button></div>
+<div class="plan-card wallet-card" data-coin="Ethereum" data-symbol="ETH" data-network="Ethereum"><div class="stat-top"><h3>Ethereum</h3><img alt="Ethereum logo" src="https://assets.coingecko.com/coins/images/279/large/ethereum.png" style="width:34px;height:34px"></div><div class="plan-row"><span>Market price</span><strong class="wallet-price" data-symbol="ETH">Live in TradingView</strong></div><div class="plan-row"><span>Ethereum network</span><strong>ETH</strong></div><div class="wallet-address-display" style="font-size:10px;overflow-wrap:anywhere;margin:12px 0;color:#a9a08d">0xE1a0e0E9e617819688f2800aF98EF9b5987Dbab1</div><button class="btn btn-secondary" onclick="openWalletEdit(this)" style="width:100%">Edit</button></div>
+<div class="plan-card wallet-card" data-coin="Litecoin" data-symbol="LTC" data-network="Litecoin"><div class="stat-top"><h3>Litecoin</h3><img alt="Litecoin logo" src="https://assets.coingecko.com/coins/images/2/large/litecoin.png" style="width:34px;height:34px"></div><div class="plan-row"><span>Market price</span><strong class="wallet-price" data-symbol="LTC">Live in TradingView</strong></div><div class="plan-row"><span>Litecoin network</span><strong>LTC</strong></div><div class="wallet-address-display" style="font-size:10px;overflow-wrap:anywhere;margin:12px 0;color:#a9a08d">ltc1q226l0hla3sdr2h3s8yqu4udmhev8532qrd9n7k</div><button class="btn btn-secondary" onclick="openWalletEdit(this)" style="width:100%">Edit</button></div>
+<div class="plan-card wallet-card" data-coin="TRON" data-symbol="TRX" data-network="TRON"><div class="stat-top"><h3>TRON</h3><img alt="TRON logo" src="https://assets.coingecko.com/coins/images/1094/large/tron-logo.png" style="width:34px;height:34px"></div><div class="plan-row"><span>Market price</span><strong class="wallet-price" data-symbol="TRX">Live in TradingView</strong></div><div class="plan-row"><span>TRON network</span><strong>TRC20</strong></div><div class="wallet-address-display" style="font-size:10px;overflow-wrap:anywhere;margin:12px 0;color:#a9a08d">TFBRMmuLwU49fJyRnpJyHHNG6W9NqwHEzW</div><button class="btn btn-secondary" onclick="openWalletEdit(this)" style="width:100%">Edit</button></div>
+<div class="plan-card wallet-card" data-coin="Tether (USDT)" data-symbol="USDT" data-network="TRC20"><div class="stat-top"><h3>Tether (USDT)</h3><img alt="Tether USDT logo" src="https://assets.coincap.io/assets/icons/usdt@2x.png" style="width:34px;height:34px"></div><div class="plan-row"><span>Market price</span><strong class="wallet-price" data-symbol="USDT">Live in TradingView</strong></div><div class="plan-row"><span>TRC20 · TRON network</span><strong>USDT</strong></div><div class="wallet-address-display" style="font-size:10px;overflow-wrap:anywhere;margin:12px 0;color:#a9a08d">TFBRMmuLwU49fJyRnpJyHHNG6W9NqwHEzW</div><button class="btn btn-secondary" onclick="openWalletEdit(this)" style="width:100%">Edit</button></div>
+</div></section>
+</div>
+</main>
+
+<div class="modal" id="creditModal"><div class="modal-box"><div class="modal-header"><h3>Add Funds to User</h3><button class="close-modal" onclick="closeModal()">×</button></div><div class="modal-body"><div class="form-group"><label>User</label><select id="creditUser"><option value="">Select a verified user</option></select></div><div class="form-group"><label>Amount</label><input id="creditAmount" type="number" min="1" placeholder="Enter amount"></div><div class="form-group"><label>Reason</label><textarea id="creditReason" rows="3" placeholder="Reason for adding funds..."></textarea></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="addFunds()">Add Funds</button></div></div></div>
+<div class="modal" id="walletEditModal"><div class="modal-box"><div class="modal-header"><h3 id="walletEditTitle">Edit wallet address</h3><button class="close-modal" onclick="closeWalletEdit()">×</button></div><div class="modal-body"><div class="form-group"><label>Network</label><select id="walletNetwork"><option>Bitcoin</option><option>Bitcoin network</option><option>Ethereum</option><option>Ethereum network</option><option>Litecoin</option><option>Litecoin network</option><option>TRON</option><option>TRON network</option><option>TRC20</option><option>TRC20 · TRON network</option></select></div><div class="form-group"><label>Wallet address</label><div style="display:flex;gap:8px"><input id="walletAddressInput" style="flex:1;min-width:0"><button class="btn btn-secondary" type="button" onclick="pasteWalletAddress()">Paste</button></div></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeWalletEdit()">Cancel</button><button class="btn btn-primary" onclick="saveWalletAddress()">Save</button></div></div></div>
+<div class="modal" id="planEditModal"><div class="modal-box"><div class="modal-header"><h3>Edit investment plan</h3><button class="close-modal" onclick="closePlanEdit()">×</button></div><div class="modal-body">
+<div class="form-group"><label>Plan name</label><input id="editPlanName" autocomplete="off"></div>
+<div class="form-group"><label>ROI (%)</label><input id="editPlanRoi" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div class="form-group"><label>Minimum (USD)</label><input id="editPlanMin" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div class="form-group"><label>Maximum (USD) — leave blank for no limit</label><input id="editPlanMax" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div class="form-group"><label>Duration shown to users</label><input id="editPlanDuration" placeholder="e.g. 24 Hours or 3 Days"></div>
+<div class="form-group"><label>Plan description</label><textarea id="editPlanDescription" rows="2"></textarea></div>
+<div class="form-group"><label>Terms / fees shown to users</label><textarea id="editPlanTerms" rows="2"></textarea></div>
+<label style="display:flex;align-items:center;gap:10px;margin:12px 0"><input id="editPlanActive" type="checkbox" style="width:auto"> Make this plan available on the user dashboard</label>
+</div><div class="modal-footer"><button class="btn btn-secondary" onclick="closePlanEdit()">Cancel</button><button class="btn btn-primary" id="savePlanButton" onclick="savePlanEdit()">Save plan</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const menuItems=document.querySelectorAll(".menu-item[data-section]");
+const sections=document.querySelectorAll(".section");
+const pageNames={dashboard:"Dashboard",users:"Users",deposits:"Deposits",withdrawals:"Withdrawals",investments:"Investment Plans",active:"Active Investments",transactions:"Transactions",referrals:"Referral Center",notifications:"Notifications",audit:"Admin Activity",settings:"Settings",wallets:"Edit Wallet Address",plans:"Edit Plan"};
+menuItems.forEach(item=>item.addEventListener("click",()=>{openSection(item.dataset.section);document.getElementById("sidebar").classList.remove("open")}));
+function openSection(name){sections.forEach(s=>s.classList.remove("active"));const target=document.getElementById(name);if(target)target.classList.add("active");menuItems.forEach(i=>i.classList.toggle("active",i.dataset.section===name));document.getElementById("pageTitle").textContent=pageNames[name]||"Admin Dashboard";window.scrollTo({top:0,behavior:"smooth"})}
+function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
+let toastTimer;
+function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3000)}
+function refreshDashboard(){showToast("Dashboard refreshed successfully")}
+function approveTransaction(ref,button){
+ if(!confirm("Approve transaction "+ref+"?"))return;
+ const row=button.closest("tr");const status=row?.querySelector(".status");if(status){status.textContent="Approved";status.className="status approved"}
+ document.querySelectorAll("[data-ref='"+ref+"'] .status").forEach(s=>{s.textContent="Approved";s.className="status approved"});
+ if(button){button.disabled=true;button.nextElementSibling?.remove();button.remove()}
+ showToast("Transaction "+ref+" approved.")
+}
+function rejectTransaction(ref,button){
+ const reason=prompt("Enter rejection reason:");if(!reason||!reason.trim())return;
+ const row=button.closest("tr");const status=row?.querySelector(".status");if(status){status.textContent="Rejected";status.className="status rejected"}
+ document.querySelectorAll("[data-ref='"+ref+"'] .status").forEach(s=>{s.textContent="Rejected";s.className="status rejected"});
+ if(button){button.disabled=true;button.previousElementSibling?.remove();button.remove()}
+ showToast("Transaction "+ref+" rejected.")
+}
+function viewUser(name){showToast("User profile selected: "+name)}
+function viewTransaction(ref){showToast("Transaction "+ref+" selected")}
+function openCreditModal(user){
+ const modal=document.getElementById("creditModal");modal.classList.add("show");
+ if(user)document.getElementById("creditUser").value=user;
+ setTimeout(()=>document.getElementById("creditAmount").focus(),100)
+}
+function closeModal(){document.getElementById("creditModal").classList.remove("show")}
+function addFunds(){
+ const amount=Number(document.getElementById("creditAmount").value);const reason=document.getElementById("creditReason").value.trim();const user=document.getElementById("creditUser").value;
+ if(!amount||amount<=0){alert("Enter a valid amount.");return}
+ if(!reason){alert("Enter a reason for the credit.");return}
+ closeModal();document.getElementById("creditAmount").value="";document.getElementById("creditReason").value="";
+ showToast("USD "+amount.toLocaleString()+" credited to "+user.split(" — ")[0]+".")
+}
+function searchTable(input,id){searchSectionTable(input,id)}
+function searchSectionTable(input,id){const value=input.value.toLowerCase();const table=document.getElementById(id);if(!table)return;table.querySelectorAll("tbody tr").forEach(row=>row.style.display=row.innerText.toLowerCase().includes(value)?"":"none")}
+function filterUsers(value){document.querySelectorAll("#usersTable tbody tr").forEach(row=>{row.style.display=value==="All Users"||row.dataset.status===value?"":"none"})}
+function editPlan(name){showToast(name+" selected for editing. Connect this action to your backend to save changes.")}
+function saveSettings(){localStorage.setItem("ELVARIS GLOBAL_platform_name",document.getElementById("platformName").value.trim()||"ELVARIS GLOBAL");showToast("Settings saved successfully")}
+function logout(){if(window.egSecureLogout)return window.egSecureLogout();}
+walletModal.addEventListener("click",e=>{if(e.target===walletModal)closeWalletEdit()});document.getElementById("planEditModal").addEventListener("click",e=>{if(e.target===e.currentTarget)closePlanEdit()});document.getElementById("creditModal").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const date=t=>new Date(t).toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+document.addEventListener("click",e=>{let b=e.target.closest(".wallet-card button");if(b){e.preventDefault();e.stopPropagation();window.openWalletEdit(b);return}b=e.target.closest("#planCards .plan-card button");if(b){e.preventDefault();e.stopPropagation();const i=[...document.querySelectorAll("#planCards .plan-card")].indexOf(b.closest(".plan-card"));if(window.egEditPlanByIndex)window.egEditPlanByIndex(i);else window.editPlanCard(i);}},true);
+window.openWalletEdit=b=>{let c=b.closest(".wallet-card");if(!c)return;window.wCard=c;$("walletEditTitle").textContent="Edit "+c.dataset.coin+" wallet address";$("walletNetwork").value=c.dataset.network||"";$("walletAddressInput").value=c.querySelector(".wallet-address-display").textContent.trim();$("walletEditModal").classList.add("show");setTimeout(()=>$("walletAddressInput").focus(),60)};
+window.closeWalletEdit=()=>{$("walletEditModal").classList.remove("show");window.wCard=null};
+window.pasteWalletAddress=async()=>{try{$("walletAddressInput").value=await navigator.clipboard.readText()}catch(e){showToast("Clipboard unavailable. Paste into the field manually.")}};
+window.egEditPlanByIndex=i=>{const p=window.egAdminPlanRows?.[i];if(p)window.egEditPlan(p.id)};
+document.querySelectorAll(".wallet-card").forEach(c=>{let d=read("elvaris_wallet_"+c.dataset.symbol,null);if(d){c.dataset.network=d.network;c.querySelector(".wallet-address-display").textContent=d.address}});
+let planIndex=null;
+window.editPlanCard=i=>{let c=document.querySelectorAll("#planCards .plan-card")[i];if(!c)return;planIndex=i;$("editPlanName").value=c.querySelector("h3").textContent;$("editPlanRoi").value=c.querySelector(".plan-roi").textContent.replace("%","");let r=c.querySelectorAll(".plan-row");$("editPlanMin").value=r[0].querySelector("strong").textContent.replace(/[$,]/g,"");$("editPlanMax").value=r[1].querySelector("strong").textContent==="No limit"?"":r[1].querySelector("strong").textContent.replace(/[$,]/g,"");$("editPlanDuration").value=r[2].querySelector("strong").textContent;$("planEditModal").classList.add("show");setTimeout(()=>$("editPlanName").focus(),60)};
+window.closePlanEdit=()=>{$("planEditModal").classList.remove("show");planIndex=null};
+window.savePlanEdit=()=>{if(planIndex===null)return;let c=document.querySelectorAll("#planCards .plan-card")[planIndex],name=$("editPlanName").value.trim(),roi=Number($("editPlanRoi").value),min=Number($("editPlanMin").value),max=$("editPlanMax").value.trim(),duration=$("editPlanDuration").value.trim();if(!name||!duration||!Number.isFinite(roi)||roi<0||!Number.isFinite(min)||min<0||(max!==""&&(!Number.isFinite(Number(max))||Number(max)<min))){showToast("Check the plan details.");return}c.querySelector("h3").textContent=name;c.querySelector(".plan-roi").textContent=roi+"%";let r=c.querySelectorAll(".plan-row");r[0].querySelector("strong").textContent=money(min);r[1].querySelector("strong").textContent=max===""?"No limit":money(max);r[2].querySelector("strong").textContent=duration;write("elvaris_plan_cards",[...document.querySelectorAll("#planCards .plan-card")].map(c=>({name:c.querySelector("h3").textContent,roi:c.querySelector(".plan-roi").textContent,rows:[...c.querySelectorAll(".plan-row strong")].map(x=>x.textContent)})));window.closePlanEdit();showToast("Plan saved on this device.")};
+const saved=read("elvaris_plan_cards",[]);saved.forEach((p,i)=>{let c=document.querySelectorAll("#planCards .plan-card")[i];if(c){c.querySelector("h3").textContent=p.name;c.querySelector(".plan-roi").textContent=p.roi;p.rows.forEach((v,j)=>c.querySelectorAll(".plan-row strong")[j].textContent=v)}});
+["walletEditModal","planEditModal"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target.id===id)id==="walletEditModal"?window.closeWalletEdit():window.closePlanEdit()}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){window.closeWalletEdit();window.closePlanEdit()}});
+const rec=$("notifyRecipient"),uw=$("notifyUserWrap"),ew=$("notifyEmailWrap"),us=$("notifyUser");
+if(rec){let users=[...document.querySelectorAll("#usersTable tbody tr")].filter(r=>r.querySelector(".user-name strong")).map(r=>({name:r.querySelector(".user-name strong").textContent,email:r.querySelector("td:nth-child(2)")?.textContent.trim()}));us.innerHTML=users.length?users.map(u=>`<option value="${esc(u.email)}">${esc(u.name)} — ${esc(u.email)}</option>`).join(""):'<option value="">No verified users available</option>';let sync=()=>{uw.hidden=rec.value!=="user";ew.hidden=rec.value!=="email"};rec.addEventListener("change",sync);sync()}
+window.sendAdminNotification=()=>{let title=$("notifyTitle").value.trim(),content=$("notifyContent").value.trim(),to=rec.value==="all"?"All users":rec.value==="user"?us.value:$("notifyEmail").value.trim();if(!title||!content){showToast("Enter a title and content.");return}if(!to){showToast("Choose a valid recipient.");return}if(rec.value==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){showToast("Enter a valid email address.");return}let arr=read("elvaris_sent_notifications",[]);arr.unshift({title,content,to,at:Date.now()});write("elvaris_sent_notifications",arr);$("notifyTitle").value="";$("notifyContent").value="";showToast("Notification saved. Delivery needs your messaging service connected.")};
+let notices=read("elvaris_admin_activity",[]);
+const render=()=>{let unread=notices.filter(n=>!n.read&&!n.deleted).length,b=$("notificationBadge"),dot=$("topNotificationDot");if(b){b.textContent=unread;b.hidden=!unread}if(dot)dot.style.display=unread?"block":"none";let host=$("adminNotificationList");if(!host)return;let a=notices.filter(n=>!n.deleted);host.innerHTML=a.length?a.map(n=>`<div class="notice-row ${n.read?"":"unread"}"><span class="notice-dot" style="${n.read?"visibility:hidden":""}"></span><div class="notice-copy"><strong>${esc(n.type)}: ${esc(n.user)}</strong><small>${esc(n.detail)} · ${date(n.at)}</small></div><div class="notice-actions"><button onclick="markNoticeRead('${esc(n.id)}')">Mark read</button><button class="delete-notice" onclick="deleteNotice('${esc(n.id)}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join(""):'<div class="empty-state"><h3>No new requests</h3><p>Activity appears when the user system sends events.</p></div>'};
+window.markNoticeRead=id=>{notices=notices.map(n=>n.id===id?{...n,read:true}:n);write("elvaris_admin_activity",notices);render()};window.markAllNotificationsRead=()=>{notices=notices.map(n=>({...n,read:true}));write("elvaris_admin_activity",notices);render()};window.deleteNotice=id=>{notices=notices.map(n=>n.id===id?{...n,deleted:true}:n);write("elvaris_admin_activity",notices);render()};window.toggleNotificationPanel=()=>openSection("notifications");
+window.addEventListener("elvaris:activity",e=>{let d=e.detail||{};notices.unshift({id:String(d.id||Date.now()),type:d.type||"Account activity",user:d.user||"User",detail:d.detail||"Request received",at:Number(d.createdAt)||Date.now(),read:false});write("elvaris_admin_activity",notices);render()});render();
+// Active investments are loaded from the authenticated Supabase records below; do not use device-local demo data.
+})();
+</script>
+
+<div id="egUserDetailModal" style="display:none;position:fixed;inset:0;z-index:99000;background:#000b;place-items:center;padding:18px"><div style="width:min(720px,100%);max-height:85vh;overflow:auto;background:#11100c;border:1px solid #d4af37;border-radius:16px;padding:22px;color:#f8f5ea"><div style="display:flex;justify-content:space-between;align-items:center"><h2>User account details</h2><button class="btn btn-secondary" onclick="window.egCloseUserDetail()">Close</button></div><div id="egUserDetailContent" style="margin-top:18px"></div></div></div>
+
+<div class="eg-confirm-overlay" id="egConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="egConfirmTitle"><div class="eg-confirm-card"><div class="eg-confirm-head"><div class="eg-confirm-icon"><i class="fa-solid fa-shield-halved"></i></div><div><h3 id="egConfirmTitle">Confirm action</h3><p id="egConfirmSubtitle">Review this action before continuing.</p></div></div><div class="eg-confirm-body" id="egConfirmBody"></div><div class="eg-confirm-actions"><button type="button" class="btn btn-secondary" id="egConfirmCancel">Cancel</button><button type="button" class="btn btn-primary" id="egConfirmOk"><i class="fa-solid fa-spinner fa-spin eg-confirm-spinner"></i><span>Confirm</span></button></div></div></div>
+
+<!-- ELVARIS GLOBAL secure Supabase admin integration -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+ const sb=window.supabase?.createClient('https://zhgelepbrplozpxsiavj.supabase.co','sb_publishable_Kc2UaXzBTt0EPly6WrU1yQ_1tYAk-p3');if(!sb)return;
+ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let me=null,profiles=[],requests=[],plans=[],wallets=[],notifs=[],ledger=[],referralPairs=[],channel=null,confirmAction=null,editingPlanId=null;
+ const toast=m=>typeof showToast==='function'?showToast(m):alert(m);const money=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});const dt=s=>new Date(s).toLocaleString();
+ function ensureAdminGate(){
+  let d=$('egAdminGate');
+  if(!d){d=document.createElement('div');d.id='egAdminGate';d.innerHTML='<form id="egAdminLogin"><h2>ELVARIS Admin Sign in</h2><p>Sign in with the administrator account assigned in Supabase. The dashboard stays hidden until access is verified.</p><input id="egAdminEmail" type="email" value="adminelvarisglobal@gmail.com" autocomplete="username" required><input id="egAdminPassword" type="password" placeholder="Password" autocomplete="current-password" required><div id="egAdminError" style="color:#ff7180;font-size:12px;min-height:20px"></div><button class="btn btn-primary" style="width:100%">Sign in</button></form>';document.body.append(d)}
+  if(d.dataset.bound==='1')return;d.dataset.bound='1';
+  $('egAdminLogin').addEventListener('submit',async e=>{e.preventDefault();const btn=$('egAdminLogin').querySelector('button');btn.disabled=true;btn.textContent='Signing in…';$('egAdminError').textContent='';try{const {error}=await sb.auth.signInWithPassword({email:$('egAdminEmail').value.trim(),password:$('egAdminPassword').value});if(error)throw error;const ok=await auth();if(ok){await refresh();showAuthenticated();$('egAdminPassword').value='';await startRealtime()}else $('egAdminError').textContent='This account is not authorized as an administrator.'}catch(err){$('egAdminError').textContent=err.message||'Sign-in failed.'}finally{btn.disabled=false;btn.textContent='Sign in'}})
+ }
+ async function auth(){const {data,error}=await sb.auth.getSession();if(error)throw error;me=data.session?.user;if(!me){ensureAdminGate();return false}const {data:p,error:pe}=await sb.from('eg_profiles').select('role,full_name').eq('id',me.id).single();if(pe||String(p?.role||'').trim().toLowerCase()!=='admin'){await sb.auth.signOut();me=null;ensureAdminGate();$('egAdminError').textContent='This account is not authorized as an administrator.';return false}return true}
+ async function refresh(){if(!me)return;const results=await Promise.all([sb.from('eg_profiles').select('*').order('created_at',{ascending:false}),sb.from('eg_requests').select('*').order('created_at',{ascending:false}),sb.from('eg_plans').select('*').order('sort_order'),sb.from('eg_wallets').select('*').order('asset'),sb.from('eg_notifications').select('*').order('created_at',{ascending:false}).limit(150),sb.from('eg_ledger').select('*').order('created_at',{ascending:false}).limit(500)]);for(let i=0;i<results.length;i++){if(results[i].error)throw new Error('Could not load '+['customer profiles','deposit/withdrawal requests','plans','wallets','notifications','transaction ledger'][i]+': '+results[i].error.message)}profiles=(results[0].data||[]).filter(p=>p.role!=='admin');const byId=new Map(profiles.map(p=>[p.id,p]));const codeMap=new Map(profiles.filter(p=>p.referral_code).map(p=>[String(p.referral_code).trim().toUpperCase(),p]));referralPairs=profiles.map(p=>({child:p,parent:codeMap.get(String(p.referred_by||'').trim().toUpperCase())})).filter(x=>x.parent&&x.parent.id!==x.child.id);requests=(results[1].data||[]).map(r=>({...r,eg_profiles:byId.get(r.user_id)||null}));plans=results[2].data||[];window.egAdminPlanRows=plans;wallets=results[3].data||[];notifs=results[4].data||[];ledger=(results[5].data||[]).map(l=>({...l,eg_profiles:byId.get(l.user_id)||null}));drawAll()}
+ function drawUsers(){const body=$('usersTable')?.querySelector('tbody');if(!body)return;body.innerHTML=profiles.map(p=>`<tr><td>${esc(p.full_name||'—')}</td><td>${esc(p.email||'—')}</td><td>${money(p.balance||0)}</td><td>—</td><td>—</td><td><span class="status active">${esc(p.status||'active')}</span></td><td><div class="actions"><button class="small-btn" title="View" onclick="window.egViewUser('${p.id}')"><i class="fa fa-eye"></i></button><button class="small-btn" title="Add funds" onclick="window.egCreditUser('${p.id}')"><i class="fa fa-wallet"></i></button></div></td></tr>`).join('')||'<tr><td colspan="7"><div class="empty-state"><h3>No customer profile rows found</h3><p>If this customer already exists in Supabase Authentication, run the profile backfill SQL supplied with this update so the existing account appears here.</p></div></td></tr>';const opts=profiles.map(p=>`<option value="${p.id}">${esc(p.full_name||p.email)} — ${esc(p.email)}</option>`).join('');const sel=$('creditUser');if(sel)sel.innerHTML=opts;const notify=$('notifyUser');if(notify)notify.innerHTML=opts}
+ function drawRequests(type){
+  const body=$(type==='deposit'?'depositsTable':'withdrawalsTable')?.querySelector('tbody');
+  if(!body)return;
+  // Keep the action queues clean: only requests awaiting an admin decision appear here.
+  // Approved, rejected, and on-hold requests remain in the database/ledger but leave this queue.
+  const list=requests.filter(r=>r.request_type===type&&r.status==='pending');
+  body.innerHTML=list.map(r=>{
+   const pending=r.status==='pending',details=r.details||{};
+   const wallet=type==='withdrawal'?'<br><small>'+esc(details.wallet_address||'')+'</small><button class="small-btn eg-copy-wallet" data-address="'+esc(details.wallet_address||'')+'">Copy</button>':'';
+   let actions='—';
+   if(pending){actions='<button class="btn" style="background:#16875f" onclick="window.egDecision(\''+r.id+'\',\'approved\')">Approve</button> <button class="btn btn-danger" onclick="window.egDecision(\''+r.id+'\',\'rejected\')">Reject</button>'+(type==='deposit'?' <button class="btn" style="background:#b87919" onclick="window.egDecision(\''+r.id+'\',\'on_hold\')">On Hold</button>':'');}
+   else if(type==='deposit'&&r.status==='approved'&&!details.credited){actions='<button class="btn" style="background:#16875f" onclick="window.egVerifyDeposit(\''+r.id+'\')">Confirm &amp; Credit</button>';}
+   // Approved requests do not show a manual email button; approval sends email automatically.
+   return '<tr><td><strong>'+esc(r.eg_profiles?.username||r.eg_profiles?.full_name||r.eg_profiles?.email||'Customer')+'</strong><br><small>'+esc(r.eg_profiles?.email||r.user_id)+'</small></td><td>'+money(r.amount)+' '+esc(r.asset||'')+'</td><td>'+esc(r.network||'—')+'</td><td>'+(type==='withdrawal'?'<span style="overflow-wrap:anywhere">'+esc(details.wallet_address||'—')+'</span>'+(details.wallet_address?'<br><button class="small-btn eg-copy-wallet" data-address="'+esc(details.wallet_address)+'">Copy</button>':''):esc(details.tx_hash||details.reference||'—'))+'</td><td>'+dt(r.created_at)+'</td><td><span class="status '+esc(r.status)+'">'+esc(r.status)+'</span></td><td>'+actions+'</td></tr>';
+  }).join('')||'<tr><td colspan="7">No '+type+' requests.</td></tr>';
+ }
+
+ function drawLedger(){const body=$('transactionsTable')?.querySelector('tbody');if(!body)return;const linked=new Set(ledger.map(l=>String(l.reference_id||'')));const requestRows=requests.map(r=>{const p=r.eg_profiles||{};return '<tr><td>'+esc(String(r.id||'').slice(0,10))+'</td><td><strong>'+esc(p.full_name||'Customer')+'</strong><br><small>'+esc(p.email||r.user_id||'—')+'</small></td><td>'+esc(r.request_type||'request')+'</td><td>'+money(r.amount)+' '+esc(r.asset||'USD')+'</td><td><span class="status '+esc(r.status||'pending')+'">'+esc(r.status||'pending')+'</span></td><td>'+dt(r.created_at)+'</td></tr>'}).join('');const ledgerRows=ledger.filter(l=>!linked.has(String(l.reference_id||''))).map(l=>{const p=l.eg_profiles||{};const type=l.entry_type||l.type||l.transaction_type||'ledger';const amount=Number(l.amount||0);return '<tr><td>'+esc(String(l.id||'').slice(0,10))+'</td><td><strong>'+esc(p.full_name||'Customer')+'</strong><br><small>'+esc(p.email||l.user_id||'—')+'</small></td><td>'+esc(type)+'</td><td>'+money(Math.abs(amount))+'</td><td><span class="status completed">Posted</span></td><td>'+dt(l.created_at)+'</td></tr>'}).join('');body.innerHTML=requestRows+ledgerRows||'<tr><td colspan="6"><div class="empty-state"><h3>No transactions yet</h3><p>Submitted deposits and withdrawals will appear here.</p></div></td></tr>'}
+ function drawPlans(){const host=$('planCards');if(!host)return;host.innerHTML=plans.map(p=>`<div class="plan-card" data-plan-id="${p.id}"><span class="status ${p.is_active?'active':'inactive'}">${p.is_active?'Active':'Unavailable'}</span><h3 style="margin-top:12px">${esc(p.name)}</h3><div class="plan-roi">${p.roi_percent==null?'ROI not set':`${Number(p.roi_percent)}% ROI`}</div><div class="plan-row"><span>Minimum</span><strong>${money(p.min_amount)}</strong></div><div class="plan-row"><span>Maximum</span><strong>${p.max_amount==null?'No limit':money(p.max_amount)}</strong></div><div class="plan-row"><span>Duration</span><strong>${esc(p.duration_label)}</strong></div><p style="font-size:10px;color:#aaa;margin:8px 0">${esc(p.description||'')} · ${esc(p.terms||'')}</p><button class="btn btn-secondary" onclick="window.egEditPlan('${p.id}')">Edit Plan</button></div>`).join('')}
+ function drawWallets(){document.querySelectorAll('.wallet-card').forEach(c=>{const aliases={BTC:['btc','bitcoin'],ETH:['eth','ethereum'],LTC:['ltc','litecoin'],TRX:['trx','tron'],USDT:['usdt','tether']};const w=wallets.find(x=>(aliases[c.dataset.symbol]||[String(c.dataset.symbol).toLowerCase()]).some(a=>a===String(x.asset||'').toLowerCase()));if(w){c.dataset.network=w.network;c.querySelector('.wallet-address-display').textContent=w.address||'Address not configured'}})}
+ function investmentDurationHours(details){
+  const d=details||{};if(Number(d.duration_hours)>0)return Number(d.duration_hours);
+  const raw=String(d.duration||d.duration_label||'24 Hours');const m=raw.match(/([0-9]+(?:\.[0-9]+)?)\s*(hour|hr|day|week|month)/i);if(!m)return 24;
+  const n=Number(m[1]),u=m[2].toLowerCase();return n*(u.startsWith('day')?24:u.startsWith('week')?168:u.startsWith('month')?720:1);
+ }
+ function drawActiveInvestments(){
+  const body=$('activeInvestmentRows');if(!body)return;const now=Date.now();
+  const rows=requests.filter(r=>String(r.request_type||'').toLowerCase()==='investment').map(r=>{
+   const d=r.details||{},p=r.eg_profiles||{},startRaw=d.started_at||r.created_at,start=Date.parse(startRaw),hours=investmentDurationHours(d),end=start+hours*3600000,rawState=String(d.investment_status||r.status||'active').toLowerCase();
+   const pending=rawState==='pending',finished=rawState==='completed'||rawState==='finished'||(!pending&&Number.isFinite(end)&&now>=end);
+   if(!Number.isFinite(start)||!Number.isFinite(end))return null;
+   if(!['approved','active','pending','completed','finished'].includes(rawState))return null;
+   const planRaw=d.plan_name||d.plan||d.package_name||'Investment Plan',planName=typeof planRaw==='string'?planRaw:(planRaw?.name||'Investment Plan');
+   const durationLabel=d.duration_label||d.duration||`${hours/24} Days`,amount=Number(r.amount||0),roi=Number(d.roi_percent||0);
+   const name=p.full_name||p.username||p.email||'Customer';
+   return {id:r.id,name,email:p.email||'',planName,durationLabel,amount,roi,start,end,finished,pending};
+  }).filter(Boolean).sort((a,b)=>b.start-a.start);
+  const visible=rows.filter(x=>!x.finished||now-x.end<=86400000);
+  const active=visible.filter(x=>!x.finished&&!x.pending);
+  const total=active.reduce((sum,x)=>sum+x.amount,0);
+  if($('activeInvestmentCount'))$('activeInvestmentCount').textContent=String(active.length);
+  if($('activeInvestmentTotal'))$('activeInvestmentTotal').textContent=money(total);
+  if(!visible.length){body.innerHTML='<tr><td colspan="8"><div class="empty-state"><h3>No user investments yet</h3><p>When a customer starts an investment, the investor, plan, amount and live progress will appear here automatically.</p></div></td></tr>';return;}
+  body.innerHTML=visible.map(x=>{
+   const pct=x.finished?100:(x.pending?0:Math.max(0,Math.min(100,((now-x.start)/(x.end-x.start))*100)));
+   const left=Math.max(0,x.end-now),days=Math.floor(left/86400000),hrs=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);
+   const countdown=x.finished?'Plan period ended':x.pending?'Awaiting approval':`${days}d ${hrs}h ${mins}m ${secs}s`;
+   const state=x.finished?'finished':x.pending?'pending':'started',label=x.finished?'FINISHED':x.pending?'PENDING':'STARTED';
+   return `<tr><td><div class="active-investor"><strong>${esc(x.name)}</strong><small>${esc(x.email||'Customer account')}</small></div></td><td><div class="active-plan"><strong>${esc(x.planName)}</strong><small>${esc(x.durationLabel)}${x.roi?` · ${esc(x.roi)}% ROI`:''}</small></div></td><td><strong>${money(x.amount)}</strong></td><td>${dt(new Date(x.start).toISOString())}</td><td>${dt(new Date(x.end).toISOString())}</td><td><span class="active-countdown">${countdown}</span></td><td><div class="active-progress-track"><div class="active-progress-fill" style="width:${pct.toFixed(1)}%"></div></div><small class="active-progress-label">${pct.toFixed(1)}% elapsed</small></td><td><span class="status ${state}">${label}</span></td></tr>`;
+  }).join('');
+ }
+ function drawNotifs(){const host=$('adminNotificationList');if(!host)return;host.innerHTML=notifs.map(n=>`<div class="notice-row"><div class="notice-copy"><strong>${esc(n.title||n.request_type||'Notification')}</strong><small>${esc(n.message||n.status||'')} · ${dt(n.created_at)}</small></div><button class="btn btn-secondary" type="button" onclick="window.deleteAdminNotification('${n.id}')" aria-label="Delete notification"><i class="fa-solid fa-trash"></i> Delete</button></div>`).join('')||'<div class="empty-state">No notifications.</div>'}
+ document.querySelectorAll('[data-request-filter]').forEach(el=>el.addEventListener('change',()=>drawRequests(el.dataset.requestFilter)));document.addEventListener('click',async e=>{const b=e.target.closest('.eg-copy-wallet');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.address||'');b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)}catch(_){toast('Clipboard access unavailable.')}});
+ function drawReferrals(){const tree=$('adminReferralTree'),rows=$('adminReferralRows');if(tree){if(!referralPairs.length){tree.innerHTML='<div class="empty-state"><h3>No verified referrals yet</h3><p>When a new account signs up with an existing user referral code, it will appear here.</p></div>'}else{const groups=new Map();referralPairs.forEach(x=>{const k=x.parent.id;if(!groups.has(k))groups.set(k,{parent:x.parent,children:[]});groups.get(k).children.push(x.child)});tree.innerHTML=[...groups.values()].map(g=>`<div class="tree-user"><i class="fa-solid fa-user-tie"></i><div><strong>${esc(g.parent.full_name||g.parent.username||g.parent.email||'Referrer')}</strong><small style="display:block;color:var(--muted)">${esc(g.parent.referral_code||'')} · ${g.children.length} referral(s)</small></div></div><div class="tree-line">${g.children.map(c=>`<div class="tree-user"><i class="fa-solid fa-user"></i><div><strong>${esc(c.full_name||c.username||c.email||'New user')}</strong><small style="display:block;color:var(--muted)">${esc(c.email||'')} · ${dt(c.created_at)}</small></div></div>`).join('')}</div>`).join('')}}if(rows){rows.innerHTML=referralPairs.length?referralPairs.map(x=>`<tr><td>${esc(x.parent.full_name||x.parent.username||x.parent.email||'—')}<small style="display:block;color:var(--muted)">${esc(x.parent.email||'')}</small></td><td>${esc(x.child.full_name||x.child.username||x.child.email||'—')}<small style="display:block;color:var(--muted)">${esc(x.child.email||'')}</small></td><td>—</td></tr>`).join(''):'<tr><td colspan="3"><div class="empty-state"><h3>No referral records yet</h3></div></td></tr>'}}
+ function drawAll(){drawUsers();drawReferrals();drawRequests('deposit');drawRequests('withdrawal');drawLedger();drawPlans();drawWallets();drawNotifs();drawActiveInvestments();const approved=requests.filter(r=>r.status==='approved');const sum=type=>approved.filter(r=>r.request_type===type).reduce((n,r)=>n+Number(r.amount||0),0);if($('totalUsers'))$('totalUsers').textContent=profiles.length?String(profiles.length):'00';const ledgerSum=(keys)=>ledger.filter(l=>keys.includes(String(l.entry_type||l.type||l.transaction_type||'').toLowerCase())).reduce((n,l)=>n+Math.abs(Number(l.amount||0)),0);if($('totalDeposits'))$('totalDeposits').textContent=money(sum('deposit'));if($('totalWithdrawals'))$('totalWithdrawals').textContent=money(sum('withdrawal'));if($('totalInvested'))$('totalInvested').textContent=money(sum('investment'));if($('totalAvailableBalance'))$('totalAvailableBalance').textContent=money(profiles.reduce((n,p)=>n+Number(p.balance||0),0));const pending=requests.filter(r=>r.status==='pending');if($('depositBadge')){$('depositBadge').textContent=pending.filter(r=>r.request_type==='deposit').length;$('depositBadge').hidden=!pending.some(r=>r.request_type==='deposit')}if($('withdrawalBadge')){$('withdrawalBadge').textContent=pending.filter(r=>r.request_type==='withdrawal').length;$('withdrawalBadge').hidden=!pending.some(r=>r.request_type==='withdrawal')}}
+ function openConfirm({title,subtitle,body='',confirmText='Confirm',tone='gold',onConfirm}){const ov=$('egConfirmOverlay');$('egConfirmTitle').textContent=title;$('egConfirmSubtitle').textContent=subtitle;$('egConfirmBody').innerHTML=body;$('egConfirmOk').querySelector('span').textContent=confirmText;$('egConfirmOk').style.background=tone==='red'?'linear-gradient(135deg,#ff7b86,#a92f42)':'';confirmAction=onConfirm;ov.classList.add('show');ov.classList.remove('busy')}function closeConfirm(){const ov=$('egConfirmOverlay');ov.classList.remove('show','busy');confirmAction=null} $('egConfirmCancel').addEventListener('click',closeConfirm);$('egConfirmOverlay').addEventListener('click',e=>{if(e.target===$('egConfirmOverlay'))closeConfirm()});$('egConfirmOk').addEventListener('click',async()=>{if(!confirmAction)return;$('egConfirmOverlay').classList.add('busy');try{await confirmAction();closeConfirm()}catch(e){$('egConfirmOverlay').classList.remove('busy');toast('Action failed: '+e.message)}});
+ async function sendTransactionEmail(requestId){
+  const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+  if(sessionError)throw sessionError;
+  const accessToken=sessionData?.session?.access_token;
+  if(!accessToken)throw new Error('Admin session expired. Sign in again before sending email.');
+  const response=await fetch('https://zhgelepbrplozpxsiavj.supabase.co/functions/v1/dynamic-endpoint',{
+   method:'POST',
+   headers:{
+    'Content-Type':'application/json',
+    'apikey':'sb_publishable_Kc2UaXzBTt0EPly6WrU1yQ_1tYAk-p3',
+    'Authorization':'Bearer '+accessToken
+   },
+   body:JSON.stringify({request_id:requestId})
+  });
+  let data={};
+  try{data=await response.json()}catch(_){ }
+  if(!response.ok){
+   const detail=data?.error||data?.message||data?.details||('Email function returned HTTP '+response.status);
+   throw new Error(String(detail));
+  }
+  if(data?.error)throw new Error(data.error+(data.details?': '+data.details:''));
+  if(data?.sent!==true)throw new Error('Email function did not confirm delivery. '+(data?.message||'Check its response.'));
+  return data;
+ }
+
+ window.egVerifyDeposit=async id=>{const r=requests.find(x=>x.id===id);if(!r)return;openConfirm({title:'Confirm deposit receipt & credit',subtitle:'Only continue after independently confirming that the exact funds arrived in the correct wallet and network.',confirmText:'I received it — Approve & Credit',body:'<p style="color:#eee;font-size:13px">'+money(r.amount)+' · '+esc(r.asset||'Crypto')+' · '+esc(r.network||'network not specified')+'</p><p style="color:#d9e5f5;font-size:13px">Confirming will credit this amount to the customer account.</p>',onConfirm:async()=>{const {error}=await sb.rpc('eg_admin_verify_deposit',{p_request_id:id,p_tx_hash:''});if(error)throw error;toast('Deposit approved and credited. Sending customer email…');try{const mail=await sendTransactionEmail(id);toast(mail.duplicate?'Deposit approved. Email was already sent.':'Deposit approved, credited and email sent.')}catch(mailError){console.error('Deposit email failed:',mailError);toast('Deposit approved and credited, but email failed: '+(mailError.message||'Check Edge Function logs.'))}await refresh()}})};
+ window.egDecision=(id,status)=>{const r=requests.find(x=>x.id===id);if(!r)return;const isReject=status==='rejected';const isDeposit=r.request_type==='deposit';const isDepositApproval=isDeposit&&status==='approved';const title=status==='approved'?(isDeposit?'Approve & credit deposit':'Approve withdrawal'):status==='rejected'?'Reject request':'Place request on hold';const subtitle=isDepositApproval?'Confirm you have independently verified that the deposit funds arrived. The customer balance will be credited.':'This decision will be recorded in the request audit trail.';const body=(isReject?'<label>Reason for rejection</label><textarea id="egDecisionNote" rows="3" placeholder="Explain why this request is rejected"></textarea>':'<p style="color:#eee;font-size:13px">'+esc(r.eg_profiles?.username||r.eg_profiles?.full_name||r.eg_profiles?.email||'Customer')+' · '+esc(r.eg_profiles?.email||r.user_id)+'<br>'+money(r.amount)+' '+esc(r.asset||'')+'</p>')+(isDepositApproval?'<small style="color:#a99f8a">Do not approve unless the funds have actually arrived in the correct wallet and network.</small>':'');openConfirm({title,subtitle,body,confirmText:isDepositApproval?'I received it — Approve & Credit':status.replace('_',' '),tone:isReject?'red':'gold',onConfirm:async()=>{let emailFailure='';const note=isReject?$('egDecisionNote').value.trim():'';if(isReject&&!note)throw new Error('Please provide a rejection reason.');if(isDepositApproval){const {error}=await sb.rpc('eg_admin_verify_deposit',{p_request_id:id,p_tx_hash:''});if(error)throw error;try{await sendTransactionEmail(id)}catch(mailError){console.error('Deposit email failed:',mailError);emailFailure=mailError.message||'Check Edge Function logs.'}}else{const {error}=await sb.rpc('eg_admin_decide_request',{p_request_id:id,p_status:status,p_note:note});if(error)throw error;if(status==='approved'&&r.request_type==='withdrawal'){try{await sendTransactionEmail(id)}catch(mailError){console.error('Withdrawal email failed:',mailError);emailFailure=mailError.message||'Check Edge Function logs.'}}}toast(emailFailure?(isDepositApproval?'Deposit approved and credited, but email failed: ':'Request approved, but email failed: ')+emailFailure:(isDepositApproval?'Deposit approved and credited to the customer ledger.':'Request decision saved.'));await refresh()}})};
+ window.egViewUser=id=>{const p=profiles.find(x=>x.id===id);if(!p)return;const history=requests.filter(r=>r.user_id===id);$('egUserDetailContent').innerHTML=`<p><b>Name:</b> ${esc(p.full_name||'—')}</p><p><b>Email:</b> ${esc(p.email||'—')}</p><p><b>Registered:</b> ${dt(p.created_at)}</p><p><b>Status:</b> ${esc(p.status)}</p><p><b>Available balance:</b> ${money(p.balance)}</p><h3 style="margin:18px 0 8px">Request history</h3>${history.map(r=>`<p style="padding:9px;border-top:1px solid #ffffff22">${esc(r.request_type)} · ${money(r.amount)} ${esc(r.asset)} · ${esc(r.status)} · ${dt(r.created_at)}</p>`).join('')||'<p>No requests found.</p>'}`;$('egUserDetailModal').style.display='grid'};window.egCloseUserDetail=()=>{$('egUserDetailModal').style.display='none'};
+ window.egCreditUser=id=>{if($('creditUser'))$('creditUser').value=id;openCreditModal()};window.addFunds=async()=>{const id=$('creditUser').value,amount=Number($('creditAmount').value),reason=$('creditReason').value.trim();if(!id||!Number.isFinite(amount)||amount<=0||!reason){toast('Enter a user, positive amount and reason.');return}const direction=confirm('Credit this user? Choose Cancel to debit instead.')?'credit':'debit';if(!confirm('Confirm '+direction+' of '+money(amount)+'? This creates an immutable ledger entry.'))return;try{const {error}=await sb.rpc('eg_admin_adjust_balance',{p_user_id:id,p_amount:amount,p_direction:direction,p_reason:reason});if(error)throw error;closeModal();$('creditAmount').value='';$('creditReason').value='';toast('Ledger adjustment saved.');await refresh()}catch(e){toast('Adjustment failed: '+e.message)}};
+ window.egEditPlanByIndex=i=>{const p=plans[i];if(p)window.egEditPlan(p.id)};window.egEditPlan=id=>{const p=plans.find(x=>String(x.id)===String(id));if(!p)return;editingPlanId=p.id;$('editPlanName').value=p.name||'';$('editPlanRoi').value=p.roi_percent??'';$('editPlanMin').value=p.min_amount??'';$('editPlanMax').value=p.max_amount??'';$('editPlanDuration').value=p.duration_label||'';$('editPlanDescription').value=p.description||'';$('editPlanTerms').value=p.terms||'';$('editPlanActive').checked=!!p.is_active;$('planEditModal').classList.add('show')};
+ window.closePlanEdit=()=>{$('planEditModal').classList.remove('show');editingPlanId=null};
+ window.savePlanEdit=async()=>{if(!editingPlanId)return;const name=$('editPlanName').value.trim(),roi=Number($('editPlanRoi').value),min=Number($('editPlanMin').value),maxRaw=$('editPlanMax').value.trim(),duration=$('editPlanDuration').value.trim(),description=$('editPlanDescription').value.trim(),terms=$('editPlanTerms').value.trim(),active=$('editPlanActive').checked; if(!name||!duration||$('editPlanRoi').value.trim()===''||!Number.isFinite(roi)||roi<0||!Number.isFinite(min)||min<0||(maxRaw!==''&&(!Number.isFinite(Number(maxRaw))||Number(maxRaw)<min))){toast('Check the plan name, ROI, amount limits and duration.');return}const button=$('savePlanButton');button.disabled=true;button.textContent='Saving…';try{const payload={name,description,min_amount:min,max_amount:maxRaw===''?null:Number(maxRaw),duration_label:duration,roi_percent:roi,terms,is_active:active};const {data,error}=await sb.from('eg_plans').update(payload).eq('id',editingPlanId).select('*').single();if(error)throw error;if(!data)throw new Error('Supabase did not return the updated plan.');toast('Plan saved to Supabase. User plan cards will refresh from the same plan table.');window.closePlanEdit();await refresh()}catch(e){toast('Plan save failed: '+e.message)}finally{button.disabled=false;button.textContent='Save plan'}};
+ window.saveWalletAddress=async()=>{const c=window.wCard;if(!c)return;const address=$('walletAddressInput').value.trim(),network=$('walletNetwork').value;if(!address){toast('Enter an address.');return}try{const {error}=await sb.rpc('eg_admin_update_wallet',{p_asset:c.dataset.symbol,p_network:network,p_address:address});if(error)throw error;closeWalletEdit();toast('Wallet address saved.');await refresh()}catch(e){toast('Wallet save failed: '+e.message)}};
+ window.deleteAdminNotification=async id=>{if(!confirm('Permanently delete this notification?'))return;try{const {error}=await sb.from('eg_notifications').delete().eq('id',id);if(error)throw error;notifs=notifs.filter(n=>String(n.id)!==String(id));drawNotifs();toast('Notification deleted.');}catch(e){toast('Could not delete notification: '+e.message)}};
+ window.sendAdminNotification=async()=>{const title=$('notifyTitle').value.trim(),message=$('notifyContent').value.trim(),mode=$('notifyRecipient').value;let userId=null;if(mode==='user')userId=$('notifyUser').value;else if(mode==='email'){const email=$('notifyEmail').value.trim().toLowerCase(),match=profiles.find(p=>(p.email||'').toLowerCase()===email);if(!match){toast('That email is not a registered user. Select a registered user or choose all users.');return}userId=match.id}if(!title||!message){toast('Enter a title and message.');return}if(mode==='user'&&!userId){toast('Choose a user.');return}try{const {error}=await sb.rpc('eg_admin_send_notification',{p_user_id:userId,p_title:title,p_message:message});if(error)throw error;$('notifyTitle').value='';$('notifyContent').value='';toast('Notification sent.');await refresh()}catch(e){toast('Notification failed: '+e.message)}};
+ function showAuthenticated(){document.body.classList.add('eg-admin-authenticated');$('egAdminGate')?.remove()}
+ setInterval(()=>{if(document.getElementById('active')?.classList.contains('active'))drawActiveInvestments()},1000);
+ async function startRealtime(){if(channel)sb.removeChannel(channel);channel=sb.channel('eg-admin-live').on('postgres_changes',{event:'*',schema:'public',table:'eg_requests'},refresh).on('postgres_changes',{event:'*',schema:'public',table:'eg_profiles'},refresh).on('postgres_changes',{event:'*',schema:'public',table:'eg_plans'},refresh).on('postgres_changes',{event:'*',schema:'public',table:'eg_wallets'},refresh).on('postgres_changes',{event:'*',schema:'public',table:'eg_notifications'},refresh).subscribe()}
+ async function boot(){
+  // Always require fresh administrator credentials when this page is opened.
+  document.body.classList.remove('eg-admin-authenticated');
+  ensureAdminGate();
+  const gate=$('egAdminGate');
+  if(gate)gate.style.display='grid';
+  try{await sb.auth.signOut()}catch(e){console.warn('Could not clear previous admin session:',e.message)}
+  me=null;
+ }
+ // Lock the admin dashboard whenever the browser/app is backgrounded.
+ let adminLocking=false;
+ document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState!=='hidden'||adminLocking||!me)return;
+  adminLocking=true;
+  document.body.classList.remove('eg-admin-authenticated');
+  if($('egAdminGate'))$('egAdminGate').style.display='grid';
+  try{await sb.auth.signOut()}catch(e){console.warn('Admin session lock:',e.message)}
+  me=null;
+  if($('egAdminPassword'))$('egAdminPassword').value='';
+  ensureAdminGate();
+  adminLocking=false;
+ });
+ window.refreshDashboard=async()=>{const b=document.querySelector('.top-actions .icon-btn:last-child');if(b)b.disabled=true;try{if(!me){if(!(await auth()))return;showAuthenticated();await startRealtime()}await refresh();toast('Dashboard data refreshed.')}catch(e){toast('Refresh failed: '+e.message)}finally{if(b)b.disabled=false}};window.egSecureLogout=async()=>{document.body.classList.remove('eg-admin-authenticated');if($('egAdminGate'))$('egAdminGate').style.display='grid';await sb.auth.signOut();me=null;ensureAdminGate();};window.logout=window.egSecureLogout;boot().catch(e=>{console.error(e);document.body.classList.remove('eg-admin-authenticated');ensureAdminGate();$('egAdminGate').style.display='grid';$('egAdminError').textContent='Dashboard connection error: '+e.message;});
+})();
+</script>
+
+</body>
+</html>
