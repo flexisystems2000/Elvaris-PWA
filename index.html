@@ -508,8 +508,8 @@ window.addEventListener("elvaris:activity",e=>{let d=e.detail||{};notices.unshif
    throw new Error(String(detail));
   }
   if(data?.error)throw new Error(data.error+(data.details?': '+data.details:''));
-  if(data?.sent!==true)throw new Error('Email function did not confirm delivery. '+(data?.message||'Check its response.'));
-  return data;
+  if(data?.success!==true&&data?.sent!==true)throw new Error('Email function did not confirm acceptance. '+(data?.message||'Check its response.'));
+  return {...data,duplicate:data?.duplicate===true||/already sent/i.test(String(data?.message||''))};
  }
 
  window.egVerifyDeposit=async id=>{const r=requests.find(x=>x.id===id);if(!r)return;openConfirm({title:'Confirm deposit receipt & credit',subtitle:'Only continue after independently confirming that the exact funds arrived in the correct wallet and network.',confirmText:'I received it — Approve & Credit',body:'<p style="color:#eee;font-size:13px">'+money(r.amount)+' · '+esc(r.asset||'Crypto')+' · '+esc(r.network||'network not specified')+'</p><p style="color:#d9e5f5;font-size:13px">Confirming will credit this amount to the customer account.</p>',onConfirm:async()=>{const {error}=await sb.rpc('eg_admin_verify_deposit',{p_request_id:id,p_tx_hash:''});if(error)throw error;toast('Deposit approved and credited. Sending customer email…');try{const mail=await sendTransactionEmail(id);toast(mail.duplicate?'Deposit approved. Email was already sent.':'Deposit approved, credited and email sent.')}catch(mailError){console.error('Deposit email failed:',mailError);toast('Deposit approved and credited, but email failed: '+(mailError.message||'Check Edge Function logs.'))}await refresh()}})};
